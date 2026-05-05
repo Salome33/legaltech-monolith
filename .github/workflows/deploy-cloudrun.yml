@@ -67,7 +67,7 @@ jobs:
             --platform managed \
             --allow-unauthenticated \
             --port 8080 \
-            --set-env-vars "PORT=8080,JWT_EXPIRATION_MS=86400000" \
+            --set-env-vars "JWT_EXPIRATION_MS=86400000" \
             --set-secrets "JWT_SECRET=JWT_SECRET:latest"
 
       - name: Smoke test /api/audits/ping
