@@ -66,6 +66,7 @@ jobs:
             --region "${{ env.REGION }}" \
             --platform managed \
             --allow-unauthenticated \
+            --service-account "${{ env.GCP_SERVICE_ACCOUNT }}" \
             --port 8080 \
             --set-env-vars "JWT_EXPIRATION_MS=86400000" \
             --set-secrets "JWT_SECRET=JWT_SECRET:latest"
