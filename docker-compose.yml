@@ -1,0 +1,11 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: 8080
+      JWT_SECRET: c3VwZXItc2VjcmV0LWtleS1jaGFuZ2UtbWUtMTIzNDU2Nzg5MDEyMzQ1Njc4OTA=
+      JWT_EXPIRATION_MS: 86400000
