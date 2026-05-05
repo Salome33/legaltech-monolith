@@ -8,6 +8,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import java.util.UUID;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -33,9 +34,10 @@ class ApiIntegrationTest {
 
     @Test
     void registerLoginAndAuditFlowWorks() throws Exception {
+        String uniqueEmail = "test+" + UUID.randomUUID() + "@legaltech.com";
         String registerBody = """
-                {"email":"test@legaltech.com","password":"123456"}
-                """;
+                {"email":"%s","password":"123456"}
+                """.formatted(uniqueEmail);
 
         mockMvc.perform(post("/api/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
